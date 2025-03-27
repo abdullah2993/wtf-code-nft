@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Enhanced Color Definitions */
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  /* Enhanced Border Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* NFT-Specific Colors */
+  --color-nft-highlight: hsl(var(--nft-highlight));
+  --color-nft-artist: hsl(var(--nft-artist));
+}
+
+@layer base {
+  :root {
+    /* Modern Light Theme */
+    --background: 0 0% 98%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --primary: 262 83% 58%;  /* Vibrant purple for primary actions */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 210 20% 98%;  /* Soft blue for secondary elements */
+    --secondary-foreground: 240 5.9% 10%;
+    --accent: 327 87% 65%;  /* Pink accent for highlights */
+    --accent-foreground: 0 0% 98%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* NFT Custom Colors */
+    --nft-highlight: 47 95% 62%;  /* Gold for NFT highlights */
+    --nft-artist: 201 96% 50%;  /* Blue for artist attribution */
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Sophisticated Dark Theme */
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 5.9%;
+    --card-foreground: 0 0% 98%;
+    --primary: 263 70% 65%;  /* Brighter purple for dark mode */
+    --primary-foreground: 240 10% 3.9%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --accent: 327 87% 70%;  /* More vibrant pink in dark mode */
+    --accent-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --border: 240 3.7% 25.9%;
+    --input: 240 3.7% 25.9%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Dark mode NFT colors */
+    --nft-highlight: 47 95% 72%;  /* Brighter gold */
+    --nft-artist: 201 96% 60%;  /* More vibrant blue */
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  * {
+    border-color: var(--color-border);
+    transition: border-color 0.3s ease;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer utilities {
+  /* Modern Typography */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Enhanced Glow Effects */
+  .shadow-glow {
+    box-shadow: 0 0 12px hsl(var(--primary)/0.25);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .shadow-glow:hover {
+    box-shadow: 0 0 24px hsl(var(--primary)/0.4);
+  }
+
+  button, [type='button'], [type='submit'], [type='reset'], [role='button'] {
+    @apply cursor-pointer;
+  }
+}
